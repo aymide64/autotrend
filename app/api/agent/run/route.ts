@@ -1,15 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
 import { executeAutonomousTrendWorkflow } from "@/src/lib/workflows/autonomous-trend-workflow";
-import type { AgentGoal } from "@/src/lib/types/agent";
 
 export async function POST(request: NextRequest) {
-  const body = (await request.json()) as Partial<AgentGoal> & {
+  const body = (await request.json()) as {
+    prompt?: string;
+    query?: string;
     walletAddress?: string;
     dryRun?: boolean;
   };
 
   const run = await executeAutonomousTrendWorkflow({
-    prompt: body.prompt ?? "Find the strongest Solana trend",
+    prompt: body.prompt ?? body.query ?? "Find the strongest Solana trend",
     walletAddress: body.walletAddress,
     dryRun: body.dryRun ?? true,
     correlationId: request.headers.get("x-correlation-id") ?? crypto.randomUUID(),

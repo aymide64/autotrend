@@ -18,7 +18,7 @@ small scheduler entrypoint.
   src/lib/
   workflows/                  # thin workflow entrypoints
   memory/                     # lightweight local run memory
-  ace/                        # Ace Data Cloud text, sentiment, image, and trend service
+  ace/                        # Ace search, OpenAI generation, Flux image, web extract, sentiment
   agent/                      # autonomous workflow orchestrator
   config/                     # typed env access
   logging/                    # JSON logger
@@ -58,6 +58,16 @@ create table if not exists agent_runs (
   goal jsonb not null,
   status text not null,
   steps jsonb not null,
+  created_at timestamptz not null,
+  completed_at timestamptz
+);
+
+create table if not exists workflow_results (
+  id text primary key,
+  status text not null,
+  source text not null,
+  query text not null,
+  payload jsonb not null,
   created_at timestamptz not null,
   completed_at timestamptz
 );
